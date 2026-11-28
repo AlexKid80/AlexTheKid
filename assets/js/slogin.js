@@ -51,7 +51,7 @@
     event.preventDefault();
     const pin = pinInput.value.trim();
     if (!/^[0-9]{1,128}$/.test(pin)) {
-      setStatus("Please enter your numeric administrator PIN.", "error");
+      setStatus("Please enter your administrator PIN.", "error");
       pinInput.focus();
       return;
     }
