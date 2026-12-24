@@ -98,6 +98,7 @@
     vip: null,
     display: null,
     voice: null,
+    pit_prop_protection: null,
     lift_info: initialLiftInfo()
   });
 
@@ -166,6 +167,7 @@
     state.vip = null;
     state.display = null;
     state.voice = null;
+    state.pit_prop_protection = null;
     state.lift_info.pump_power_kw = "";
     state.lift_info.pump_current_a = "";
     sanitizeLiftInfo();
@@ -288,9 +290,12 @@
       }
     }
 
-    // Both Hydraulic standards share the same flow, with one
-    // EN81.20-only Common Opening question for two-door lifts.
+    // Common opening and pit prop protection apply only to Hydraulic EN81.20.
     if (isHydraulic()) {
+      if (isHydraulicEN8120()) {
+        flow.push("pit_prop_protection");
+      }
+
       flow.push(
         "gmv_unit",
         "door_type",
@@ -315,10 +320,10 @@
         "stops",
         "vip",
         "display",
-        "voice",
-        "lift-info",
-        "review"
+        "voice"
       );
+
+      flow.push("lift-info", "review");
     }
 
     return flow;
@@ -1386,6 +1391,13 @@
         ["Voice Announcer", yesNo(state.voice)]
       );
 
+      if (isHydraulicEN8120()) {
+        items.push([
+          "Pit Prop Protection",
+          yesNo(state.pit_prop_protection)
+        ]);
+      }
+
 
       return items;
     }
@@ -2091,7 +2103,9 @@
 
       display: state.display,
 
-      voice: state.voice
+      voice: state.voice,
+
+      pit_prop_protection: state.pit_prop_protection
     };
   }
 
@@ -2419,6 +2433,8 @@
       [1, 2].includes(
         config.doors
       ) &&
+
+      typeof config.pit_prop_protection === "boolean" &&
 
       typeof config.common_opening === "boolean" &&
 
@@ -3233,6 +3249,32 @@
 
           description:
             "Choose whether a voice announcer is required.",
+
+          type: "boolean",
+
+          options: [
+            {
+              label: "Yes",
+              value: true
+            },
+            {
+              label: "No",
+              value: false
+            }
+          ]
+        });
+        break;
+
+
+      case "pit_prop_protection":
+        renderChoiceStep({
+          key: "pit_prop_protection",
+
+          title:
+            "Pit prop protection?",
+
+          description:
+            "Select Yes to use the pit prop drawing on page 7.",
 
           type: "boolean",
 
