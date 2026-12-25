@@ -1,0 +1,19 @@
+[data-client="donald"] .company {
+  width: 134px;
+  flex-shrink: 0;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #1d3450 0%, #0d1523 85%);
+  border: 1px solid #90d6ff3d;
+  padding: 14px;
+}
+[data-client="tera"] .company {
+  flex-shrink: 0;
+  padding: 19px 24px;
+}
+@media (max-width: 760px) {
+  [data-client="donald"] .company { width: 108px; padding: 10px }
+  [data-client="tera"] .company { padding: 13px 18px }
+}
+@media (max-width: 580px) {
+  [data-client="tera"] h1 { font-size: clamp(24px, 7vw, 36px) }
+}
