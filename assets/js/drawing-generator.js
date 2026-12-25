@@ -290,13 +290,10 @@
       }
     }
 
-    // Common opening and pit prop protection apply only to Hydraulic EN81.20.
+    // Both hydraulic standards support pit prop protection.
     if (isHydraulic()) {
-      if (isHydraulicEN8120()) {
-        flow.push("pit_prop_protection");
-      }
-
       flow.push(
+        "pit_prop_protection",
         "gmv_unit",
         "door_type",
         "doors"
@@ -1388,16 +1385,9 @@
         ["Stops", String(state.stops)],
         ["VIP travel key", yesNo(state.vip)],
         ["Display Type", state.display],
-        ["Voice Announcer", yesNo(state.voice)]
+        ["Voice Announcer", yesNo(state.voice)],
+        ["Pit Prop Protection", yesNo(state.pit_prop_protection)]
       );
-
-      if (isHydraulicEN8120()) {
-        items.push([
-          "Pit Prop Protection",
-          yesNo(state.pit_prop_protection)
-        ]);
-      }
-
 
       return items;
     }
@@ -2063,7 +2053,9 @@
 
       display: state.display,
 
-      voice: state.voice
+      voice: state.voice,
+
+      pit_prop_protection: state.pit_prop_protection
     };
   }
 
@@ -2361,6 +2353,8 @@
       config.lift_type === "HYDRAULIC" &&
 
       config.standard === "EN81.2" &&
+
+      typeof config.pit_prop_protection === "boolean" &&
 
       ["G", "H"].includes(
         config.gmv_unit
@@ -3274,7 +3268,9 @@
             "Pit prop protection?",
 
           description:
-            "Select Yes to use the pit prop drawing on page 7.",
+            isHydraulicEN812()
+              ? "Select Yes to use the pit prop drawing on pages 3–5."
+              : "Select Yes to use the pit prop drawing on page 7.",
 
           type: "boolean",
 
