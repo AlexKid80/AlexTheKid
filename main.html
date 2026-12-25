@@ -155,7 +155,8 @@
       background:rgba(255,255,255,.055);
     }
 
-    .nav-links .stats-lock-link{
+    .nav-links .stats-lock-link,
+    .nav-links .display-link{
       display:inline-flex;
       align-items:center;
       justify-content:center;
@@ -170,13 +171,15 @@
       box-shadow:0 0 15px rgba(29,167,255,.10);
     }
 
-    .nav-links .stats-lock-link:hover{
+    .nav-links .stats-lock-link:hover,
+    .nav-links .display-link:hover{
       border-color:rgba(143,215,255,.65);
       background:linear-gradient(135deg, rgba(29,167,255,.26), rgba(143,215,255,.12));
       box-shadow:0 0 20px rgba(29,167,255,.24);
     }
 
-    .stats-lock-link svg{
+    .stats-lock-link svg,
+    .display-link svg{
       display:block;
       width:21px;
       height:21px;
@@ -550,6 +553,7 @@
       .nav-links{
         width:100%;
         overflow-x:auto;
+        white-space:nowrap;
         padding-bottom:3px;
       }
 
@@ -694,6 +698,12 @@
             <rect x="4.5" y="10" width="15" height="11" rx="2.6" fill="url(#stats-lock-gradient)" />
             <circle cx="12" cy="14.5" r="1.35" fill="#06416b" />
             <path d="M12 15.5v2" stroke="#06416b" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </a>
+        <a class="display-link" href="l2all.html" aria-label="Displays" title="Displays">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="2.5" y="4" width="19" height="13" rx="2" fill="none" stroke="#8fd7ff" stroke-width="2" />
+            <path d="M12 17v4M7.5 21h9" fill="none" stroke="#1da7ff" stroke-width="2" stroke-linecap="round" />
           </svg>
         </a>
       </div>

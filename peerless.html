@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-client="peerless">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070c14">
+  <meta name="robots" content="noindex,nofollow">
+  <title>PEERLESS | AXL Client Services</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="assets/css/client-home.css">
+  <link rel="stylesheet" href="assets/css/peerless.css">
+  <script defer src="assets/js/client-home.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="power" viewBox="0 0 24 24"><path d="M12 2v10M6.5 5.4a9 9 0 1 0 11 0"/></symbol>
+    <symbol id="exit" viewBox="0 0 24 24"><path d="M10 3H4v18h6m-1-9h13m-5-5 5 5-5 5"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="main.html" aria-label="AXL main site">
+        <span class="mark"><img src="logo.png" alt=""><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m3 17 6-11 6 11M14 6l7 11m0-11-7 11"/></svg></span>
+        AXL
+      </a>
+      <span class="section-name">Client Services</span>
+      <nav aria-label="Session controls">
+        <button id="wake" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#power"/></svg>Wake Server</button>
+        <button id="logout" type="button"><svg class="icon" aria-hidden="true"><use href="#exit"/></svg>Logout</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="gate">
+      <noscript>Enable JavaScript to sign in. <a href="l2all.html">Client Access</a></noscript>
+      <p role="status" id="check"></p>
+      <button id="retry" type="button" hidden>Try again</button>
+    </div>
+    <div id="home" hidden>
+      <div class="welcome">
+        <div>
+          <h1>Welcome, PEERLESS</h1>
+          <p>Select a service to continue.</p>
+        </div>
+        <div class="company"><img src="assets/images/plogo.png" alt="Peerless Lifts" width="500" height="356"></div>
+      </div>
+      <section class="services" aria-label="Services">
+        <article class="card updates" aria-labelledby="updates">
+          <h2 id="updates">What's New</h2>
+          <time datetime="2026-12-25">25 December 2026</time>
+          <p>Welcome to your new AXL client area.</p>
+          <span class="info-note">Latest announcements and service updates</span>
+          <svg class="art" viewBox="0 0 200 170" aria-hidden="true">
+            <g transform="translate(12 27)" stroke="#9ddaff" stroke-width="2" stroke-linejoin="round">
+              <rect x="26" y="12" width="124" height="106" rx="13" fill="#15314d"/>
+              <path d="M26 38h124" stroke="#477da6"/><circle cx="39" cy="25" r="3" fill="#9ddaff"/><circle cx="50" cy="25" r="3" fill="#5b9bc8"/>
+              <path d="M43 53h90M43 66h66M43 79h80M43 92h49" stroke="#71b8e9" stroke-linecap="round"/>
+              <circle cx="144" cy="15" r="15" fill="#256ba0"/><path d="M144 8v14m-7-7h14" stroke="#d7f2ff" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </article>
+        <article class="card activity" aria-labelledby="activity">
+          <h2 id="activity">Your Activity</h2>
+          <dl class="activity-counts">
+            <div><dt>General L2 displays</dt><dd>—</dd></div>
+            <div><dt>Dedicated L2 displays</dt><dd>—</dd></div>
+            <div><dt>W2 voice packages</dt><dd>—</dd></div>
+          </dl>
+          <span class="soon">Statistics coming soon</span>
+          <svg class="art" viewBox="0 0 200 170" aria-hidden="true">
+            <g transform="translate(18 28)" stroke="#83c9e8" stroke-width="1.5">
+              <rect x="0" y="0" width="164" height="114" rx="12" fill="#132d3d"/>
+              <path d="M18 28h128M18 51h128M18 74h128M18 97h128" opacity=".22"/>
+              <g fill="#347d9b"><rect x="25" y="65" width="22" height="32" rx="3"/><rect x="57" y="45" width="22" height="52" rx="3"/><rect x="89" y="56" width="22" height="41" rx="3"/><rect x="121" y="22" width="22" height="75" rx="3" fill="#6bb8d7"/></g>
+            </g>
+          </svg>
+        </article>
+        <a class="card general" href="cdisplay.html" aria-labelledby="general">
+          <h2 id="general">L2 Display Generator</h2>
+          <p>Create a standard display or customise colours and indicators.</p>
+          <span class="action">Open Generator <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          <svg class="art" viewBox="0 0 200 170" aria-hidden="true">
+            <defs>
+              <linearGradient id="frame" x2=".95" y2="1"><stop stop-color="#b5ecff"/><stop offset=".33" stop-color="#459ee6"/><stop offset=".68" stop-color="#154884"/><stop offset="1" stop-color="#6acfff"/></linearGradient>
+              <linearGradient id="screen" x2=".35" y2="1"><stop stop-color="#123f67"/><stop offset="1" stop-color="#051222"/></linearGradient>
+            </defs>
+            <g transform="translate(15 42) skewY(-10)">
+              <rect x="7" y="6" width="157" height="109" rx="13" fill="#112d50" stroke="#3476af"/>
+              <rect width="157" height="109" rx="12" fill="url(#frame)"/>
+              <rect x="2" y="2" width="153" height="105" rx="11" fill="url(#screen)"/>
+              <rect x="10" y="10" width="137" height="89" rx="6" fill="#071b32" stroke="#2b5b84"/>
+              <g fill="#79d6ff" class="light">
+                <path d="m24 52 21-23 21 23H54v20H36V52Z"/>
+                <path fill-rule="evenodd" d="M85 28h15l5 5v36l-5 5H85l-5-5V33zm3 8v30h9V36z"/>
+                <path d="M111 28h25v8l-14 38h-9l15-38h-17Z"/>
+              </g>
+              <path d="M13 11h130L11 77V15Z" fill="#e1faff" opacity=".05"/>
+              <circle cx="142" cy="104" r="1.6" fill="#77deff"/>
+            </g>
+          </svg>
+        </a>
+        <a class="card custom" href="cl2.html" aria-labelledby="custom">
+          <h2 id="custom">PEERLESS Display</h2>
+          <p>Use your company preset for a traction or hydraulic lift.</p>
+          <span class="action">Open Generator <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          <svg class="art" viewBox="0 0 200 170" aria-hidden="true">
+            <defs><linearGradient id="violet" x2="1" y2=".8"><stop stop-color="#544080"/><stop offset="1" stop-color="#141832"/></linearGradient></defs>
+            <g transform="translate(14 48) skewY(-10)" stroke-width="1.6">
+              <rect x="43" y="-13" width="125" height="90" rx="11" fill="url(#violet)" stroke="#795bc2"/>
+              <rect x="23" y="5" width="125" height="90" rx="11" fill="url(#violet)" stroke="#a080f4"/>
+              <rect x="4" y="23" width="125" height="90" rx="11" fill="url(#violet)" stroke="#cab5ff"/>
+              <rect x="12" y="31" width="109" height="74" rx="6" fill="#131830" stroke="#7059a0"/>
+              <g class="light" fill="none" stroke="#ffc685" stroke-width="4">
+                <path d="M55 56l12-12 12 12M55 81l12 12 12-12"/>
+                <path stroke="#fff4e6" stroke-width="3" d="M43 69h48"/>
+              </g>
+              <path fill="#fff" opacity=".05" d="M14 32h102L13 80Z"/>
+            </g>
+          </svg>
+        </a>
+        <a class="card voice" href="cw2.html" aria-labelledby="voice">
+          <h2 id="voice">W2 Voice Announcer</h2>
+          <p>Generate voice files for floor announcements and lift messages.</p>
+          <span class="action">Open Generator <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          <svg class="art" viewBox="0 0 200 170" aria-hidden="true">
+            <defs>
+              <linearGradient id="wave" x2="0" y2="1"><stop stop-color="#a6ffed"/><stop offset=".52" stop-color="#49eed0"/><stop offset="1" stop-color="#157e80"/></linearGradient>
+            </defs>
+            <g stroke="currentColor" fill="none" stroke-width="1">
+              <circle cx="100" cy="85" r="73" opacity=".16"/><circle cx="100" cy="85" r="60" opacity=".25"/>
+              <circle cx="100" cy="85" r="66" stroke-dasharray="1 6" opacity=".42"/>
+              <path d="M0 85h200" opacity=".35"/>
+            </g>
+            <path class="light" fill="none" stroke="url(#wave)" stroke-width="6" stroke-linecap="round" d="M10 81v8m10-15v22m10-18v14m10-25v36m10-28v20m10-42v64m10-56v48m10-33v18m10-54v90m10-100v110m10-83v56m10-44v32m10-50v68m10-57v46m10-34v22m10-28v34m10-24v14m10-18v22m10-15v8"/>
+          </svg>
+        </a>
+        <article class="card resources" aria-labelledby="resources">
+          <h2 id="resources">Resources</h2>
+          <p>Technical manuals, installation guides and useful downloads.</p>
+          <span class="soon">Coming soon</span>
+          <svg class="art" viewBox="0 0 200 170" aria-hidden="true">
+            <defs><linearGradient id="folder" x2=".2" y2="1"><stop stop-color="#ab7637"/><stop offset="1" stop-color="#3b2b26"/></linearGradient></defs>
+            <g transform="translate(14 43) skewY(-10)" stroke-width="1.6" stroke-linejoin="round">
+              <path d="M6 105V11Q6 1 16 1h45l15 15h65q10 0 10 10v79q0 10-10 10H16Q6 115 6 105Z" fill="#664121" stroke="#e5a060"/>
+              <rect x="25" y="24" width="119" height="77" rx="6" fill="#664f38" stroke="#c29869" transform="rotate(-5 25 24)"/>
+              <rect x="28" y="29" width="121" height="73" rx="5" fill="#a08968" stroke="#f6d4a0"/>
+              <path d="M37 38h64m-64 6h44" stroke="#4b392b"/>
+              <path d="M9 112q5 3 8-7l13-47q2-8 10-8h122q11 0 8 10l-13 47q-2 8-10 8H18q-6 0-9-3Z" fill="url(#folder)" stroke="#ffca83"/>
+              <path d="M48 63h30" stroke="#ffda97" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </article>
+      </section>
+      <footer><span>© <span id="year"></span> AXL</span><span class="session"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Client session verified</span></footer>
+    </div>
+  </main>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

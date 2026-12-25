@@ -1,0 +1,17 @@
+[data-client="peerless"] .company {
+  width: clamp(150px, 16vw, 196px);
+  flex-shrink: 0;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #1d2b42 0%, #0d1523 85%);
+  border: 1px solid #ffc6853d;
+  padding: 11px 20px;
+}
+[data-client="peerless"] .welcome { padding-block: 29px }
+@media (max-width: 760px) {
+  [data-client="peerless"] .company { width: 144px; padding: 9px 16px }
+  [data-client="peerless"] .welcome { padding-block: 23px }
+}
+@media (max-width: 580px) {
+  [data-client="peerless"] .welcome { gap: 14px }
+  [data-client="peerless"] h1 { font-size: clamp(24px, 7.6vw, 36px) }
+}

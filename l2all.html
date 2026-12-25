@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="AXL Client Access" />
+  <meta name="theme-color" content="#06080d" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <title>AXL Client Access</title>
+
+  <link rel="stylesheet" href="assets/css/l2all.css" />
+</head>
+<body>
+
+  <div class="nav-wrap">
+    <div class="container nav">
+      <a class="brand" href="https://alexkid.org/" target="_blank" rel="noopener">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="logo.png" alt="">
+        </div>
+        <span>AXL</span>
+      </a>
+
+      <div class="nav-links" aria-label="Main navigation">
+        <a href="main.html">Main</a>
+        <a href="policies.html">Policies</a>
+        <a href="index.html">Intro</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-box">
+          <div class="hero-frame"></div>
+
+          <div class="hero-content">
+            <p class="eyebrow">AXL</p>
+            <h1>Client Access</h1>
+            <p class="hero-lead">
+              Enter your PIN.
+            </p>
+
+            <form class="access-form" id="accessForm">
+              <div class="pin-wrap">
+                <input class="pin-input" id="pinInput" type="password" autocomplete="off" placeholder="Client PIN" aria-label="Client PIN" inputmode="numeric" enterkeyhint="go" aria-describedby="statusMessage" />
+              </div>
+
+              <div class="form-actions">
+                <button class="unlock-button" type="submit">Unlock</button>
+                <a class="back-button" href="main.html">Back to Main</a>
+                <button class="wake-button" id="wakeServerButton" type="button">Wake Server</button>
+              </div>
+
+              <div class="status-message" id="statusMessage" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="access-badge" aria-hidden="true">
+            <div class="badge-orb">
+              <div class="badge-display">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <rect x="5" y="9" width="54" height="38" rx="6" />
+                  <path d="M32 47v8m-11 0h22" />
+                  <path stroke="#74d2ff" d="M15 31l8-8 8 8" />
+                  <path stroke="#58f0a7" d="M33 25l8 8 8-8" />
+                </svg>
+              </div>
+              <strong>Lift Services</strong>
+            </div>
+          </div>
+        </div>
+
+        <footer>
+          <span class="footer-copy">© <span id="year"></span></span>
+          <a class="footer-link" href="main.html">Back to Main</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/l2all.js"></script>
+</body>
+</html>

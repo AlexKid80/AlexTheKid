@@ -1,0 +1,194 @@
+:root {
+  color-scheme: dark;
+  --line: rgba(192,217,247,.14);
+  --text: #f4f8ff;
+  --secondary: #abb9cb;
+  --blue: #90d6ff;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font: 16px/1.5 Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 16% 0%, #0c2644a8, transparent 49%),
+    radial-gradient(ellipse at 93% 25%, #22264466, transparent 46%),
+    #060a11;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px }
+.wrap { width: min(1080px, 92%); margin-inline: auto }
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden }
+.icon {
+  height: 18px; width: 18px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+header {
+  background: #050912cf;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+.bar, .brand, .mark, nav, button, .welcome, .company, .action, footer, .session {
+  display: flex;
+  align-items: center;
+}
+.bar { min-height: 76px }
+.brand { gap: 12px; font-size: 17px; font-weight: 750; letter-spacing: .03em }
+.mark {
+  width: 44px; height: 44px; border-radius: 15px; overflow: hidden;
+  border: 1px solid var(--line); background: #ffffff0a;
+  justify-content: center; color: var(--blue);
+}
+.mark img { width: 100%; height: 100%; object-fit: cover }
+.mark img + svg { display: none }
+.mark svg { width: 28px; height: 28px }
+.section-name {
+  font-size: 14px; color: var(--secondary);
+  border-left: 1px solid var(--line); margin-left: 20px; padding-left: 20px;
+}
+nav { margin-left: auto; gap: 12px }
+button {
+  background: #ffffff08; border: 1px solid var(--line); border-radius: 40px;
+  min-height: 42px; padding: 0 17px; color: #e4ecf8;
+  line-height: 1.2; font-family: inherit; font-weight: 600; font-size: 14px;
+  gap: 9px; cursor: pointer; justify-content: center;
+  transition: background .2s, border-color .2s;
+}
+#wake, #retry { border-color: #318bca63; background: #1687d619; color: var(--blue) }
+button:disabled { opacity: .6; cursor: wait }
+#gate { text-align: center; padding-top: 21vh; color: var(--secondary) }
+#gate a { text-decoration: underline }
+#retry { margin: 16px auto }
+.welcome { justify-content: space-between; gap: 18px; padding: clamp(36px,6vh,66px) 0 34px }
+h1,h2,p { margin: 0 }
+h1 { font-size: clamp(36px,4.2vw,56px); line-height: 1.1; letter-spacing: -.055em }
+.welcome p { color: var(--secondary); margin-top: 10px; font-size: 18px }
+.company {
+  background: linear-gradient(120deg,#fff,#eaf1f9); border-radius: 16px;
+  padding: 19px 24px; width: clamp(215px,24vw,300px);
+  box-shadow: 0 12px 32px #0002;
+}
+.company img { display: block; width: 100%; height: auto }
+.services { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px }
+.general { --rgb: 91,191,255 }
+.custom { --rgb: 185,153,255 }
+.voice { --rgb: 83,224,202 }
+.resources { --rgb: 255,193,119 }
+.card {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; align-items: flex-start;
+  min-height: 222px; padding: 31px 36% 28px 30px;
+  border: 1px solid var(--line); border-radius: 26px;
+  background:
+    radial-gradient(ellipse 52% 105% at 91% 52%, rgba(var(--rgb),.14), transparent),
+    linear-gradient(125deg,#ffffff0d,#ffffff04), #0b111deb;
+  box-shadow: 0 14px 34px #0003, inset 0 1px 0 #ffffff06;
+  transition: transform .24s ease, border-color .24s, box-shadow .24s;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background-image: linear-gradient(to right,rgba(var(--rgb),.062) 1px,transparent 1px),
+                    linear-gradient(to bottom,rgba(var(--rgb),.062) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(90deg, transparent 43%, #000);
+}
+.art {
+  position: absolute; top: 50%; right: 3.2%; width: 34%; z-index: -1;
+  color: rgb(var(--rgb)); transform: translateY(-50%);
+  filter: drop-shadow(0 13px 10px #0005); transition: transform .28s;
+}
+.light { filter: drop-shadow(0 0 5px rgba(var(--rgb),.42)) }
+.card h2 { font-size: clamp(21px,2.1vw,27px); line-height: 1.2; letter-spacing: -.038em }
+.card p { font-size: 15.5px; line-height: 1.55; margin: 12px 0 24px; max-width: 29ch; color: var(--secondary) }
+.action, .soon { margin-top: auto; color: rgb(var(--rgb)); font-size: 14px; font-weight: 650 }
+.action { gap: 10px; padding: 5px 0 }
+.action svg { transition: transform .24s }
+.soon {
+  border-radius: 40px; font-size: 13px; padding: 5px 12px;
+  border: 1px solid rgba(var(--rgb),.22); background: rgba(var(--rgb),.07);
+}
+footer {
+  color: #91a1b6; justify-content: space-between; margin-top: 36px;
+  padding: 22px 0 30px; border-top: 1px solid var(--line); font-size: 13px;
+}
+.session { gap: 7px }
+.session .icon { width: 15px; height: 15px }
+#notice:not(:empty) {
+  position: fixed; bottom: max(24px,env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  border: 1px solid #405776; background: #142236; color: white; font-size: 14px;
+  width: max-content; max-width: 90%; border-radius: 16px; padding: 13px 20px;
+  box-shadow: 0 8px 40px #0008;
+}
+@media (hover:hover) {
+  a.card:hover {
+    transform: translateY(-4px); border-color: rgba(var(--rgb),.65);
+    box-shadow: 0 12px 32px rgba(var(--rgb),.09);
+  }
+  a.card:hover .art { transform: translateY(-50%) scale(1.05) }
+  a.card:hover .action svg { transform: translateX(5px) }
+  nav button:enabled:hover, #wake:enabled:hover, #retry:hover { background: #ffffff18; border-color: currentColor }
+}
+@media (max-width: 990px) {
+  .card { padding: 24px 35% 22px 22px }
+  .art { width: 33%; right: 2% }
+  .card p { font-size: 15px }
+  .services { gap: 16px }
+}
+@media (max-width: 760px) {
+  .section-name { display: none }
+  .bar { min-height: 68px }
+  .services { grid-template-columns: 1fr; gap: 14px }
+  .card { min-height: 180px; border-radius: 22px }
+  .card h2 { font-size: clamp(21px,4.5vw,25px) }
+  .card p { margin: 9px 0 16px; max-width: 32ch }
+  .art { width: 31%; max-width: 158px; right: 4% }
+  .welcome { padding: 32px 0 26px }
+  h1 { font-size: clamp(28px,5vw,36px) }
+  .welcome p { font-size: 16px }
+  .company { padding: 13px 18px; width: 190px; border-radius: 12px }
+  footer { margin-top: 24px }
+}
+@media (max-width: 580px) {
+  .welcome { flex-direction: column-reverse; text-align: center; gap: 17px }
+  h1 { font-size: clamp(27px,7.8vw,36px) }
+  .welcome p { margin-top: 6px; font-size: 15px }
+  .brand { gap: 7px; font-size: 15px }
+  .mark { width: 35px; height: 35px; border-radius: 12px }
+  nav { gap: 7px }
+  button { font-size: 13px; gap: 6px; padding: 0 12px; min-height: 44px }
+  button .icon { width: 16px; height: 16px }
+  .card { padding: 22px 33% 18px 20px; min-height: 176px }
+  .card p { font-size: 14px; line-height: 1.45 }
+  .art { width: 31%; right: 2.5% }
+  .action { font-size: 13px }
+  footer { font-size: 12px }
+}
+@media (max-width: 370px) {
+  button { padding: 0 9px }
+  .brand { gap: 5px }
+  .card { padding-left: 16px }
+  .card h2 { font-size: 19px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #home { animation: reveal .36s ease-out }
+  @keyframes reveal { from { opacity: 0; transform: translateY(8px) } }
+}
+@media (prefers-reduced-motion:reduce) {
+  * { transition: none !important }
+}
+
+.updates { --rgb: 125,198,255 }
+.activity { --rgb: 113,201,224 }
+.updates time { color: rgb(var(--rgb)); font-size: 13px; margin-top: 12px }
+.updates p { margin: 8px 0 16px }
+.info-note { margin-top: auto; color: var(--secondary); font-size: 13px }
+.activity-counts { width: 100%; margin: 12px 0 16px; font-size: 14px; color: var(--secondary) }
+.activity-counts div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0 }
+.activity-counts dd { margin: 0; color: var(--text) }
+@media (max-width: 580px) {
+  .activity-counts { font-size: 13px }
+  .activity .soon { font-size: 12px }
+}
