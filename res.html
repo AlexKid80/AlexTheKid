@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070c14">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Resources | AXL Client Services</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="assets/css/client-home.css">
+  <link rel="stylesheet" href="assets/css/peerless.css">
+  <link rel="stylesheet" href="assets/css/client-brands.css">
+  <link rel="stylesheet" href="assets/css/res.css">
+  <script defer src="assets/js/client-session.js"></script>
+  <script defer src="assets/js/res.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="exit" viewBox="0 0 24 24"><path d="M10 3H4v18h6m-1-9h13m-5-5 5 5-5 5"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M13 4h7v7M20 4l-9 9M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="main.html" aria-label="AXL main site">
+        <span class="mark"><img src="logo.png" alt=""><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m3 17 6-11 6 11M14 6l7 11m0-11-7 11"/></svg></span>
+        AXL
+      </a>
+      <span class="section-name">Resources</span>
+      <nav id="session-controls" aria-label="Session controls" hidden>
+        <a class="main-site-link nav-button" href="l2all.html"><svg class="icon" aria-hidden="true"><use href="#back"/></svg>Back</a>
+        <button id="logout" type="button"><svg class="icon" aria-hidden="true"><use href="#exit"/></svg>Logout</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="client-status" role="status" aria-live="polite">
+      <noscript>Enable JavaScript to sign in. <a href="l2all.html">Client Access</a></noscript>
+    </div>
+    <div id="client-page" hidden>
+      <div class="welcome">
+        <div>
+          <h1 id="welcome-title">Welcome</h1>
+          <p>Your technical resources and documentation.</p>
+        </div>
+        <div class="company" id="company-logo" hidden><img id="company-image" alt=""></div>
+      </div>
+      <section class="services" aria-label="Resources">
+        <button class="card hot" type="button" id="hot-toggle" aria-labelledby="hot-title" aria-expanded="false" aria-controls="hot-panel">
+          <span class="card-title" id="hot-title">What's Hot</span>
+          <span class="card-description">Selected technical resources tailored to your current needs.</span>
+          <span class="action">View resources <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          <svg class="art" viewBox="0 0 200 170" aria-hidden="true">
+            <defs><linearGradient id="hot-paper" x2="0.2" y2="1"><stop stop-color="#b78147"/><stop offset="1" stop-color="#493027"/></linearGradient><linearGradient id="hot-flame" x2="0.2" y2="1"><stop stop-color="#ffe2a0"/><stop offset="1" stop-color="#ef8047"/></linearGradient></defs>
+            <g transform="translate(15 31) skewY(-9)" stroke-width="1.7" stroke-linejoin="round">
+              <rect x="30" y="8" width="115" height="112" rx="10" fill="#563622" stroke="#ad774a"/>
+              <path d="M14 18H93l25 24v91H14a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6Z" fill="url(#hot-paper)" stroke="#ffca83"/>
+              <path d="M93 18v24h25M27 58h65M27 70h52M27 95h42M27 107h52" fill="none" stroke="#ffd29c" stroke-linecap="round"/>
+              <circle cx="125" cy="93" r="36" fill="#34251f" stroke="#ffc685"/>
+              <path d="M125 65c2 15-14 17-11 29-8-4-7-10-7-10-11 15-6 34 15 34 22 0 29-18 17-34-1 9-5 10-5 10 1-14-2-22-9-29Z" fill="url(#hot-flame)" stroke="#ffe0a6"/>
+            </g>
+          </svg>
+        </button>
+        <a class="card manuals" id="manuals-link" href="https://drive.google.com/drive/folders/1hsC-zKFD8HbvqkCn_9hWzBHPifvSPDQh" target="_blank" rel="noopener noreferrer" aria-labelledby="manuals">
+          <h2 id="manuals">Manuals</h2>
+          <p>Technical documents and instructions about support and commissioning. Lift work.</p>
+          <span class="action">Open manuals <svg class="icon" aria-hidden="true"><use href="#external"/></svg></span>
+          <svg class="art" viewBox="0 0 200 170" aria-hidden="true">
+            <defs><linearGradient id="book-page" x2=".2" y2="1"><stop stop-color="#4f85ad"/><stop offset="1" stop-color="#18344d"/></linearGradient></defs>
+            <g transform="translate(12 32)" stroke-linejoin="round" stroke-width="1.7">
+              <path d="M8 16q44-12 80 13 36-25 80-13v108q-43-10-80 14-37-24-80-14Z" fill="#122b42" stroke="#5795c1"/>
+              <path d="M15 5q43-11 73 12 30-23 73-12v110q-44-11-73 15-29-26-73-15Z" fill="url(#book-page)" stroke="#b1e0ff"/>
+              <path d="M88 17v113M29 27q24-2 46 12M29 43q22-2 46 11M29 60q20-2 46 11M29 77q22-2 46 12M102 39q25-14 44-12M102 55q25-13 44-11M102 71q25-13 35-11M102 88q25-14 44-11" fill="none" stroke="#9bd1f4" stroke-linecap="round"/>
+              <path d="M135 2v38l-8-5-8 9V7" fill="#7bd3ff" stroke="#bbebff"/>
+            </g>
+          </svg>
+        </a>
+        <a class="card videos" id="videos-link" href="https://drive.google.com/drive/folders/1tE1E0pKNjEDF-VEPQJxcnqUYNyiOVxWu" target="_blank" rel="noopener noreferrer" aria-labelledby="videos">
+          <h2 id="videos">Videos</h2>
+          <p>Useful videos for support and testing. Lift work.</p>
+          <span class="action">Watch videos <svg class="icon" aria-hidden="true"><use href="#external"/></svg></span>
+          <svg class="art" viewBox="0 0 200 170" aria-hidden="true">
+            <defs><linearGradient id="video-frame" x2=".8" y2="1"><stop stop-color="#c1a8ff"/><stop offset="1" stop-color="#55458e"/></linearGradient></defs>
+            <g transform="translate(14 40) skewY(-8)" stroke-width="1.7" stroke-linejoin="round">
+              <rect x="5" y="6" width="159" height="106" rx="13" fill="#231e42" stroke="#7660b5"/>
+              <rect width="159" height="106" rx="13" fill="url(#video-frame)" stroke="#bcadfb"/>
+              <rect x="4" y="4" width="151" height="98" rx="10" fill="#18162d" stroke="#795dbb"/>
+              <rect x="12" y="12" width="135" height="74" rx="6" fill="#201b40" stroke="#544489"/>
+              <circle cx="79" cy="48" r="25" fill="#433470" stroke="#bba0ff"/>
+              <path class="light" fill="#d2bdff" d="M71 33v30l24-15Z"/>
+              <path d="M17 93h125" stroke="#604d97" stroke-width="3" stroke-linecap="round"/>
+              <path d="M17 93h52" stroke="#c6a9ff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="69" cy="93" r="4" fill="#e1d3ff"/>
+            </g>
+          </svg>
+        </a>
+        <article class="card scanner" aria-labelledby="scanner">
+          <h2 id="scanner">LC100 Scanner</h2>
+          <p>Scanning and diagnostic tools for LC100.</p>
+          <span class="soon">Coming soon</span>
+          <svg class="art" viewBox="0 0 200 170" aria-hidden="true">
+            <defs><linearGradient id="scan-frame" x2=".8" y2="1"><stop stop-color="#65c7bb"/><stop offset="1" stop-color="#174849"/></linearGradient></defs>
+            <g transform="translate(14 25)" stroke-linejoin="round" stroke-width="1.7">
+              <rect x="47" y="0" width="81" height="123" rx="14" fill="url(#scan-frame)" stroke="#93e9dd"/>
+              <rect x="51" y="4" width="73" height="115" rx="10" fill="#10292e" stroke="#3b827e"/>
+              <rect x="58" y="18" width="59" height="82" rx="5" fill="#133b3e" stroke="#397e79"/>
+              <path d="M73 11h29M80 109h15" stroke="#9ee6d7" stroke-linecap="round"/>
+              <g class="light" stroke="#7cf2dc" fill="none" stroke-width="2.5" stroke-linecap="round">
+                <path d="M67 43V31h12M108 43V31H96M67 72v12h12M108 72v12H96M65 58h45"/>
+              </g>
+              <path fill="#97eee0" opacity=".8" d="M75 41h4v11h-4zm8 0h3v11h-3zm6 0h6v11h-6zm9 0h2v11h-2zM75 64h3v12h-3zm6 0h4v12h-4zm8 0h2v12h-2zm5 0h6v12h-6z"/>
+              <path d="M15 59h23m101 0h23" stroke="#89f0de" stroke-dasharray="3 5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </article>
+      </section>
+      <section class="featured-panel" id="hot-panel" aria-labelledby="hot-panel-title" hidden>
+        <div class="panel-heading">
+          <h2 id="hot-panel-title" tabindex="-1">What's Hot</h2>
+          <button type="button" id="hot-close" aria-label="Close featured resources"><svg class="icon" aria-hidden="true"><use href="#close"/></svg>Close</button>
+        </div>
+        <p id="hot-status" role="status">Featured resources will be available soon.</p>
+        <ul id="hot-documents" class="document-list" hidden></ul>
+      </section>
+      <footer><span>© <span id="year"></span> AXL</span><span class="session"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Client session verified</span></footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,89 @@
+#client-status {
+  text-align: center;
+  padding-top: 21vh;
+  color: var(--secondary);
+}
+#client-status a { text-decoration: underline }
+#client-status button { margin: 16px auto }
+.nav-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 17px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  background: #1687d619;
+  border-color: #318bca63;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.company { flex-shrink: 0; max-width: 100% }
+.welcome > div:first-child { min-width: 0 }
+.hot { --rgb: 255,184,111 }
+.manuals { --rgb: 125,198,255 }
+.videos { --rgb: 185,153,255 }
+.scanner { --rgb: 83,224,202 }
+button.card {
+  width: 100%;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 0;
+  color: var(--text);
+  font-weight: 400;
+  font-family: inherit;
+  text-align: left;
+}
+.card-title {
+  font-size: clamp(21px,2.1vw,27px);
+  line-height: 1.2;
+  letter-spacing: -.038em;
+  font-weight: 700;
+}
+.card-description {
+  font-size: 15.5px;
+  line-height: 1.55;
+  margin: 12px 0 24px;
+  max-width: 29ch;
+  color: var(--secondary);
+}
+.featured-panel {
+  margin-top: 20px;
+  padding: 26px 30px;
+  border: 1px solid #ffc6853d;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 95% 0%,#50332033,transparent 65%),#0e1623;
+}
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.panel-heading h2 { font-size: 24px }
+#hot-status { color: var(--secondary); margin-top: 13px }
+.document-list { margin: 20px 0 0; padding: 0; list-style: none }
+.document-list li + li { margin-top: 10px }
+@media (hover:hover) {
+  .nav-button:hover { background: #ffffff18; border-color: currentColor }
+  button.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(var(--rgb),.65);
+    box-shadow: 0 12px 32px rgba(var(--rgb),.09);
+  }
+  button.card:hover .art { transform: translateY(-50%) scale(1.05) }
+  button.card:hover .action svg { transform: translateX(5px) }
+}
+@media (max-width: 990px) { .card-description { font-size: 15px } }
+@media (max-width: 760px) {
+  .card-title { font-size: clamp(21px,4.5vw,25px) }
+  .card-description { margin: 9px 0 16px; max-width: 32ch }
+  .featured-panel { margin-top: 14px; padding: 20px }
+}
+@media (max-width: 580px) {
+  .nav-button { min-height: 44px; padding: 0 12px; font-size: 13px; gap: 6px }
+  .nav-button .icon { width: 16px; height: 16px }
+  .card-description { font-size: 14px; line-height: 1.45 }
+}
+@media (max-width: 370px) {
+  .nav-button { padding: 0 9px }
+  .card-title { font-size: 19px }
+}
