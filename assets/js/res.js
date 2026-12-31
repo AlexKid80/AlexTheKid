@@ -47,18 +47,148 @@
         event.preventDefault();
         event.stopImmediatePropagation();
       }
+      cancelRequest();
       controls.hidden = true;
       clearAccessAndRedirect();
       return false;
     }
 
+    const api = "https://elevatorsbackend.onrender.com/clients/resources";
+    const status = document.getElementById("hot-status");
+    const list = document.getElementById("hot-documents");
+    const retry = document.getElementById("notes-retry");
+    let active = null;
+
+    function cancelRequest() {
+      if (active) active.abort();
+      active = null;
+    }
+
+    function showFile(file) {
+      const row = document.createElement("li");
+      const info = document.createElement("div");
+      info.className = "file-info";
+      const title = document.createElement("strong");
+      title.textContent = file.filename.slice(0, -4);
+      const size = document.createElement("small");
+      size.textContent = "PDF · " + (file.size_bytes >= 1048576
+        ? (file.size_bytes / 1048576).toFixed(1) + " MB"
+        : Math.ceil(file.size_bytes / 1024) + " KB");
+      info.append(title, size);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Download PDF";
+      button.setAttribute("aria-label", "Download " + file.filename);
+      button.addEventListener("click", () => requestNotes(file, button));
+      row.append(info, button);
+      list.append(row);
+    }
+
+    function savePdf(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.append(link);
+      try {
+        link.click();
+      } finally {
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      }
+    }
+
+    async function requestNotes(file = null, button = null) {
+      if (active || panel.hidden || !requireSession()) return;
+      const controller = new AbortController();
+      active = controller;
+      const timer = setTimeout(() => controller.abort(), file ? 180000 : 90000);
+      retry.hidden = true;
+      if (file) {
+        status.textContent = "Preparing download…";
+        button.textContent = "Preparing…";
+        list.querySelectorAll("button").forEach(item => { item.disabled = true; });
+      } else {
+        list.replaceChildren();
+        list.hidden = true;
+        status.textContent = "Loading notes…";
+      }
+      try {
+        const url = new URL(api + (file ? "/download" : ""));
+        if (file) url.searchParams.set("filename", file.filename);
+        const response = await fetch(url, {
+          headers: {
+            Accept: file ? "application/pdf" : "application/json",
+            Authorization: "Bearer " + getAccessToken()
+          },
+          credentials: "omit", cache: "no-store", redirect: "error", signal: controller.signal
+        });
+        if (active !== controller || !requireSession()) return;
+        if (response.status === 401 || response.status === 403) {
+          controls.hidden = true;
+          return clearAccessAndRedirect();
+        }
+        if (file && response.status === 404) {
+          list.replaceChildren();
+          list.hidden = true;
+          status.textContent = "This PDF is no longer available. Reload the list to see current notes.";
+          retry.hidden = false;
+          return;
+        }
+        if (!response.ok) throw new Error();
+        if (file) {
+          const pdf = await response.blob();
+          if (active !== controller || !requireSession()) return;
+          if (!/^application\/pdf(?:;|$)/i.test(pdf.type) || !pdf.size) throw new Error();
+          savePdf(pdf, file.filename);
+          status.textContent = "Download started.";
+        } else {
+          const data = await response.json();
+          if (active !== controller || !requireSession()) return;
+          const files = data.documents;
+          if (!Array.isArray(files) || !files.every(item =>
+            item && typeof item.filename === "string" && /\.pdf$/i.test(item.filename) &&
+            Number.isSafeInteger(item.size_bytes) && item.size_bytes > 0
+          )) throw new Error();
+          files.forEach(showFile);
+          list.hidden = !files.length;
+          status.textContent = files.length ? "" : "No notes are available at the moment.";
+        }
+      } catch {
+        if (active !== controller || !requireSession()) return;
+        status.textContent = file
+          ? "Unable to download this PDF. Please try again."
+          : "Unable to load your notes. Please try again.";
+        retry.hidden = Boolean(file);
+      } finally {
+        clearTimeout(timer);
+        if (active === controller) {
+          active = null;
+          if (button) button.textContent = "Download PDF";
+          list.querySelectorAll("button").forEach(item => { item.disabled = false; });
+          if (!file && !panel.hidden && panel.contains(document.activeElement)) {
+            panel.scrollIntoView({ block: "nearest" });
+          }
+        }
+      }
+    }
+
+    retry.addEventListener("click", () => {
+      heading.focus({ preventScroll: true });
+      requestNotes();
+    });
+    window.addEventListener("pagehide", cancelRequest);
+
     function setPanel(open) {
       panel.hidden = !open;
       toggle.setAttribute("aria-expanded", String(open));
       if (open) {
+        requestNotes();
         heading.focus({ preventScroll: true });
         panel.scrollIntoView({ block: "nearest", behavior: "auto" });
       } else {
+        cancelRequest();
+        list.replaceChildren();
         toggle.focus();
       }
     }
@@ -73,6 +203,7 @@
       if (event.key === "Escape" && requireSession(event)) setPanel(false);
     });
     document.getElementById("logout").addEventListener("click", () => {
+      cancelRequest();
       controls.hidden = true;
       clearAccessAndRedirect();
     });

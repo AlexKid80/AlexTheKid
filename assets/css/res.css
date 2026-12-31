@@ -87,3 +87,42 @@ button.card {
   .nav-button { padding: 0 9px }
   .card-title { font-size: 19px }
 }
+
+.drive-note {
+  display: block;
+  margin-top: 9px;
+  color: rgb(var(--rgb));
+  font-size: .9em;
+  font-weight: 600;
+  line-height: 1.45;
+}
+#hot-panel { scroll-margin-block: 20px }
+#hot-panel-title:focus { outline: none }
+#hot-status:empty { margin: 0 }
+#notes-retry { margin-top: 14px }
+.document-list li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #ffffff06;
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  border-radius: 16px;
+}
+.document-list .file-info { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.file-info strong { display: block; font-size: 16px; font-weight: 600 }
+.file-info small { color: var(--secondary) }
+.document-list button, #notes-retry {
+  color: #ffcb92;
+  background: #ffb86f0d;
+  border-color: #ffb86f55;
+  min-height: 44px;
+}
+.document-list button:enabled:hover, #notes-retry:hover { background: #ffb86f1c }
+@media (max-width: 580px) {
+  .drive-note { font-size: 13px }
+  .document-list li { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px }
+  .file-info strong { font-size: 15px }
+  .panel-heading h2 { font-size: 21px }
+  .featured-panel { padding: 16px }
+}

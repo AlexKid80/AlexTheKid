@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="assets/css/client-home.css">
   <link rel="stylesheet" href="assets/css/peerless.css">
   <link rel="stylesheet" href="assets/css/client-brands.css">
-  <link rel="stylesheet" href="assets/css/res.css">
+  <link rel="stylesheet" href="assets/css/res.css?v=sticknotes1">
   <script defer src="assets/js/client-session.js"></script>
-  <script defer src="assets/js/res.js"></script>
+  <script defer src="assets/js/res.js?v=sticknotes1"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -50,23 +50,28 @@
       </div>
       <section class="services" aria-label="Resources">
         <button class="card hot" type="button" id="hot-toggle" aria-labelledby="hot-title" aria-expanded="false" aria-controls="hot-panel">
-          <span class="card-title" id="hot-title">What's Hot</span>
+          <span class="card-title" id="hot-title">Stick Notes</span>
           <span class="card-description">Selected technical resources tailored to your current needs.</span>
-          <span class="action">View resources <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          <span class="action">View notes <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
           <svg class="art" viewBox="0 0 200 170" aria-hidden="true">
-            <defs><linearGradient id="hot-paper" x2="0.2" y2="1"><stop stop-color="#b78147"/><stop offset="1" stop-color="#493027"/></linearGradient><linearGradient id="hot-flame" x2="0.2" y2="1"><stop stop-color="#ffe2a0"/><stop offset="1" stop-color="#ef8047"/></linearGradient></defs>
-            <g transform="translate(15 31) skewY(-9)" stroke-width="1.7" stroke-linejoin="round">
-              <rect x="30" y="8" width="115" height="112" rx="10" fill="#563622" stroke="#ad774a"/>
-              <path d="M14 18H93l25 24v91H14a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6Z" fill="url(#hot-paper)" stroke="#ffca83"/>
-              <path d="M93 18v24h25M27 58h65M27 70h52M27 95h42M27 107h52" fill="none" stroke="#ffd29c" stroke-linecap="round"/>
-              <circle cx="125" cy="93" r="36" fill="#34251f" stroke="#ffc685"/>
-              <path d="M125 65c2 15-14 17-11 29-8-4-7-10-7-10-11 15-6 34 15 34 22 0 29-18 17-34-1 9-5 10-5 10 1-14-2-22-9-29Z" fill="url(#hot-flame)" stroke="#ffe0a6"/>
+            <defs><linearGradient id="paper" x2=".3" y2="1"><stop stop-color="#df9c50"/><stop offset="1" stop-color="#8f4e25"/></linearGradient></defs>
+            <g stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+              <rect x="41" y="33" width="118" height="114" rx="9" transform="rotate(8 100 90)" fill="#523620" stroke="#c68c56"/>
+              <g transform="rotate(-8 100 90)">
+                <path d="M47 29h102q8 0 8 8v77l-33 32H47q-8 0-8-8V37q0-8 8-8Z" fill="url(#paper)" stroke="#ffcd91"/>
+                <path d="M124 146v-24q0-8 8-8h25Z" fill="#ffce88" stroke="#ffe0ab"/>
+                <path d="M60 66h73M60 82h60M60 98h68M60 114h43" fill="none" stroke="#ffe0ac" stroke-width="3"/>
+                <path d="M98 33v18" stroke="#54341d" stroke-width="3"/>
+                <circle cx="98" cy="29" r="13" fill="#813921" stroke="#ffbd89"/>
+                <circle cx="98" cy="25" r="10" fill="#eb7642" stroke="#ffcc9a"/>
+                <path d="M93 23q1-3 5-3" stroke="#ffe6cb" fill="none"/>
+              </g>
             </g>
           </svg>
         </button>
         <a class="card manuals" id="manuals-link" href="https://drive.google.com/drive/folders/1tE1E0pKNjEDF-VEPQJxcnqUYNyiOVxWu" target="_blank" rel="noopener noreferrer" aria-labelledby="manuals">
           <h2 id="manuals">Manuals</h2>
-          <p>Technical documents and instructions about support and commissioning. Lift work.</p>
+          <p>Technical documents and instructions about support and commissioning. Lift work.<span class="drive-note">Google account required. Please request access.</span></p>
           <span class="action">Open manuals <svg class="icon" aria-hidden="true"><use href="#external"/></svg></span>
           <svg class="art" viewBox="0 0 200 170" aria-hidden="true">
             <defs><linearGradient id="book-page" x2=".2" y2="1"><stop stop-color="#4f85ad"/><stop offset="1" stop-color="#18344d"/></linearGradient></defs>
@@ -80,7 +85,7 @@
         </a>
         <a class="card videos" id="videos-link" href="https://drive.google.com/drive/folders/1hsC-zKFD8HbvqkCn_9hWzBHPifvSPDQh" target="_blank" rel="noopener noreferrer" aria-labelledby="videos">
           <h2 id="videos">Videos</h2>
-          <p>Useful videos for support and testing. Lift work.</p>
+          <p>Useful videos for support and testing. Lift work.<span class="drive-note">Google account required. Please request access.</span></p>
           <span class="action">Watch videos <svg class="icon" aria-hidden="true"><use href="#external"/></svg></span>
           <svg class="art" viewBox="0 0 200 170" aria-hidden="true">
             <defs><linearGradient id="video-frame" x2=".8" y2="1"><stop stop-color="#c1a8ff"/><stop offset="1" stop-color="#55458e"/></linearGradient></defs>
@@ -119,10 +124,11 @@
       </section>
       <section class="featured-panel" id="hot-panel" aria-labelledby="hot-panel-title" hidden>
         <div class="panel-heading">
-          <h2 id="hot-panel-title" tabindex="-1">What's Hot</h2>
-          <button type="button" id="hot-close" aria-label="Close featured resources"><svg class="icon" aria-hidden="true"><use href="#close"/></svg>Close</button>
+          <h2 id="hot-panel-title" tabindex="-1">Stick Notes</h2>
+          <button type="button" id="hot-close" aria-label="Close Stick Notes"><svg class="icon" aria-hidden="true"><use href="#close"/></svg>Close</button>
         </div>
-        <p id="hot-status" role="status">Featured resources will be available soon.</p>
+        <p id="hot-status" role="status"></p>
+        <button type="button" id="notes-retry" hidden>Try again</button>
         <ul id="hot-documents" class="document-list" hidden></ul>
       </section>
       <footer><span>© <span id="year"></span> AXL</span><span class="session"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Client session verified</span></footer>
