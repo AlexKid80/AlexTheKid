@@ -126,3 +126,9 @@ button.card {
   .panel-heading h2 { font-size: 21px }
   .featured-panel { padding: 16px }
 }
+
+.file-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+@media (max-width: 580px) {
+  .file-actions { width: 100%; }
+  .file-actions button { flex: 1 1 120px; }
+}

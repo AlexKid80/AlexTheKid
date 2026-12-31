@@ -80,7 +80,15 @@
       button.textContent = "Download PDF";
       button.setAttribute("aria-label", "Download " + file.filename);
       button.addEventListener("click", () => requestNotes(file, button));
-      row.append(info, button);
+      const openButton = document.createElement("button");
+      openButton.type = "button";
+      openButton.textContent = "Open PDF";
+      openButton.setAttribute("aria-label", "Open " + file.filename + " in a new tab");
+      openButton.addEventListener("click", () => requestNotes(file, openButton, true));
+      const actions = document.createElement("div");
+      actions.className = "file-actions";
+      actions.append(openButton, button);
+      row.append(info, actions);
       list.append(row);
     }
 
@@ -98,14 +106,26 @@
       }
     }
 
-    async function requestNotes(file = null, button = null) {
+    async function requestNotes(file = null, button = null, openPdf = false) {
       if (active || panel.hidden || !requireSession()) return;
+      let viewer = null;
+      let opened = false;
+      if (openPdf) {
+        viewer = window.open("about:blank", "_blank");
+        if (!viewer) {
+          status.textContent = "Your browser blocked the PDF tab. Allow pop-ups or use Download PDF.";
+          return;
+        }
+        viewer.opener = null;
+        viewer.document.title = "Opening PDF…";
+        viewer.document.body.textContent = "Opening PDF…";
+      }
       const controller = new AbortController();
       active = controller;
       const timer = setTimeout(() => controller.abort(), file ? 180000 : 90000);
       retry.hidden = true;
       if (file) {
-        status.textContent = "Preparing download…";
+        status.textContent = openPdf ? "Opening PDF…" : "Preparing download…";
         button.textContent = "Preparing…";
         list.querySelectorAll("button").forEach(item => { item.disabled = true; });
       } else {
@@ -140,8 +160,30 @@
           const pdf = await response.blob();
           if (active !== controller || !requireSession()) return;
           if (!/^application\/pdf(?:;|$)/i.test(pdf.type) || !pdf.size) throw new Error();
-          savePdf(pdf, file.filename);
-          status.textContent = "Download started.";
+          if (openPdf) {
+            if (viewer.closed) {
+              status.textContent = "The PDF tab was closed. Please try again.";
+              return;
+            }
+            const objectUrl = URL.createObjectURL(pdf);
+            try {
+              viewer.location.replace(objectUrl);
+              opened = true;
+            } catch (error) {
+              URL.revokeObjectURL(objectUrl);
+              throw error;
+            }
+            const watcher = setInterval(() => {
+              if (viewer.closed) {
+                clearInterval(watcher);
+                URL.revokeObjectURL(objectUrl);
+              }
+            }, 2000);
+            status.textContent = "PDF opened in a new tab.";
+          } else {
+            savePdf(pdf, file.filename);
+            status.textContent = "Download started.";
+          }
         } else {
           const data = await response.json();
           if (active !== controller || !requireSession()) return;
@@ -157,14 +199,15 @@
       } catch {
         if (active !== controller || !requireSession()) return;
         status.textContent = file
-          ? "Unable to download this PDF. Please try again."
+          ? (openPdf ? "Unable to open this PDF. Please try again." : "Unable to download this PDF. Please try again.")
           : "Unable to load your notes. Please try again.";
         retry.hidden = Boolean(file);
       } finally {
         clearTimeout(timer);
+        if (viewer && !opened && !viewer.closed) viewer.close();
         if (active === controller) {
           active = null;
-          if (button) button.textContent = "Download PDF";
+          if (button) button.textContent = openPdf ? "Open PDF" : "Download PDF";
           list.querySelectorAll("button").forEach(item => { item.disabled = false; });
           if (!file && !panel.hidden && panel.contains(document.activeElement)) {
             panel.scrollIntoView({ block: "nearest" });
